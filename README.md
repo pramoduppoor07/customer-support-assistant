@@ -1,6 +1,8 @@
 # Customer Support Assistant
 
-Reads a customer's banking message and works out what they need, such as `lost_or_stolen_card` or `card_arrival`.
+Reads a customer's banking message and works out what they need, such as `lost_or_stolen_card` or `card_arrival`. If it isn't sure, it passes the message to a human.
+
+**[Try the live demo](https://pramod-customer-support.streamlit.app/)** (if it's asleep, click the button to wake it up)
 
 ## Results so far
 
@@ -25,7 +27,7 @@ Both were measured on the same 3,076 test messages, which neither model saw in t
 - [x] **Stage 1:** simple baseline model
 - [x] **Stage 2:** fine-tune DistilBERT and compare it with the baseline
 - [x] **Stage 3:** send unclear messages to a human instead of guessing
-- [ ] **Stage 4:** online demo
+- [x] **Stage 4:** online demo
 - [ ] **Stage 5:** summarise long support chats
 
 ## What I found in stage 1
@@ -59,3 +61,12 @@ Open a notebook in Google Colab and choose **Runtime → Run all**.
 | [`01_baseline.ipynb`](01_baseline.ipynb) | Baseline model | No |
 | [`02_finetune.ipynb`](02_finetune.ipynb) | Fine-tunes DistilBERT, and saves it to your Google Drive | Yes |
 | [`03_not_sure.ipynb`](03_not_sure.ipynb) | Adds and tests the "not sure" rule, using the model saved by notebook 2 | No |
+
+To run the demo on your own computer:
+
+```
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+It downloads the [fine-tuned model](https://huggingface.co/uppoorpramod123/banking-support-classifier) from Hugging Face the first time. The demo only shows that a message would go to a human; it doesn't contact anyone.
